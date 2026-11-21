@@ -74,6 +74,9 @@
         },
         "Screensaver", {
             "url": "https://github.com/ZaneThePython/Screensaver"
+        },
+        "Still Alive", {
+            "url": "https://github.com/ZaneThePython/StillAlive"
         }
     ]
 }

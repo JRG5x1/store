@@ -36,7 +36,21 @@
         });
         return out.sort((a,b) => Number(!!b.stock) - Number(!!a.stock));
     }
+    // BEaker serves everything the Store shows except packages; the original address covers when BEaker can't.
+    const BEAKER = 'https://joap.5x1.com/store/';
+    function beaker(value) {
+        const url = new URL(value, location.href);
+        if (url.hostname === 'raw.githubusercontent.com') return BEAKER + 'raw' + url.pathname;
+        if (url.hostname === 'api.github.com' && url.pathname.startsWith('/repos/')) return BEAKER + url.pathname.slice(1);
+        if (url.href === new URL('manifest.json', location.href).href) return BEAKER + 'manifest.json';
+        return url.href;
+    }
     async function text(url, optional, limit) {
+        const via = beaker(url);
+        if (via !== String(new URL(url, location.href))) { try { return await fetchText(via, false, limit); } catch (err) { /* ask the original */ } }
+        return fetchText(url, optional, limit);
+    }
+    async function fetchText(url, optional, limit) {
         const controller = new AbortController(); const timer = setTimeout(() => controller.abort(), 20000);
         try {
             const response = await fetch(url, {signal:controller.signal,cache:'no-cache',credentials:'omit'});
@@ -91,6 +105,7 @@
             if (!repository) return {};
             if (entry.starsFetchedAt && Date.now() - entry.starsFetchedAt < 60 * 60 * 1000) return {developer,stars:entry.stars,starsFetchedAt:entry.starsFetchedAt};
             try {
+                // BEaker's copy includes BEacon votes; GitHub itself allows only 60 requests an hour per visitor.
                 const repo = JSON.parse(await text('https://api.github.com/repos/' + repository.map(encodeURIComponent).join('/'),false,1024*1024));
                 return {developer:repo.owner && repo.owner.login || developer,stars:typeof repo.stargazers_count === 'number' ? repo.stargazers_count : null,starsFetchedAt:Date.now()};
             } catch (err) { return {developer,stars:typeof entry.stars === 'number' ? entry.stars : null,starsFetchedAt:Date.now()}; }
@@ -112,7 +127,7 @@
         const errors = results.slice(0,2).filter(r => r.status === 'rejected').map(r => r.reason.message);
         return Object.assign({}, results[2].status === 'fulfilled' ? results[2].value : {developer}, {name:typeof manifest.name === 'string' && manifest.name.trim() ? manifest.name : entry.name,version:typeof manifest.version === 'string' ? manifest.version : '',supported:typeof manifest.supported === 'string' ? manifest.supported : '',permissions:Array.isArray(manifest.permissions) ? manifest.permissions.filter(p => typeof p === 'string') : [],
             description:paragraph(readme) || (typeof manifest.description === 'string' && manifest.description) || entry.description || 'No description available.',readme,
-            readmeUrl:base+'README.md',bannerUrl:base+'banner.png',error:errors.join('; ')});
+            readmeUrl:beaker(base+'README.md'),bannerUrl:beaker(base+'banner.png'),error:errors.join('; ')});
     }
     // GitHub accounts whose work 5x1 vouches for; the name is the repo's GitHub owner, so it can't be faked. Matches BEacon.
     const TRUSTED_DEVELOPERS=['zanethepython'];
@@ -167,9 +182,20 @@
         if (!entry.stock) {const link=el('a','store-source-link','View source');link.href=entry.url;link.target='_blank';link.rel='noopener noreferrer';actions.appendChild(link);}
         content.appendChild(actions);node.appendChild(content);return node;
     }
+    // "Sort by <field> going <order>"; each field names its own orders, and a new field starts at its usual one.
+    const SORT_ORDERS={votes:[['desc','highest to lowest'],['asc','lowest to highest']],name:[['asc','A to Z'],['desc','Z to A']]};
+    function sortOrders() {
+        const order=$('#sort-order');order.textContent='';
+        SORT_ORDERS[$('#sort-field').value].forEach(o=>{const option=el('option',null,o[1]);option.value=o[0];order.appendChild(option);});
+    }
+    function sorted(list) {
+        const byName=$('#sort-field').value==='name',dir=$('#sort-order').value==='asc'?1:-1;
+        const stars=e=>typeof e.stars==='number'?e.stars:-1;
+        return list.slice().sort((a,b)=>Number(!!b.stock)-Number(!!a.stock)||dir*(byName?a.name.localeCompare(b.name):stars(a)-stars(b))||a.name.localeCompare(b.name));
+    }
     function render() {
         ['themes','skills'].forEach(section=>{
-            const grid=$('#store-'+section);grid.textContent='';const list=entries.filter(e=>e.section===section);
+            const grid=$('#store-'+section);grid.textContent='';const list=sorted(entries.filter(e=>e.section===section));
             list.forEach(entry=>grid.appendChild(card(entry)));
             if(!list.length && !refreshing)grid.appendChild(el('p','empty',catalogError?'The storefront could not be loaded. Use Retry to try again.':'No '+section+' listed yet.'));
         });
@@ -202,6 +228,7 @@
         button.addEventListener('keydown',event=>{if(['ArrowLeft','ArrowRight','Home','End'].includes(event.key)){event.preventDefault();choose(event.key==='Home'?'themes':event.key==='End'?'skills':category==='themes'?'skills':'themes',true);}});
     });
     $('#retry').addEventListener('click',refresh);$('#close-details').addEventListener('click',closeDetails);
+    $('#sort-field').addEventListener('change',()=>{sortOrders();render();});$('#sort-order').addEventListener('change',render);sortOrders();
     $('#details').addEventListener('click',event=>{if(event.target===$('#details'))closeDetails();});
     document.addEventListener('keydown',event=>{
         if($('#details').hidden)return;

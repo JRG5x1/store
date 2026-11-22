@@ -21,7 +21,9 @@
             <button class="store-switch-tab" id="tab-skills" type="button" role="tab" aria-selected="false" aria-controls="store-skills" data-category="skills" tabindex="-1">Skills</button>
         </div>
     </div>
-    <div class="store-status"><p id="store-status" role="status">Loading storefront…</p><button class="btn" id="retry" type="button" hidden>Retry</button></div>
+    <div class="store-status"><p id="store-status" role="status">Loading storefront…</p><button class="btn" id="retry" type="button" hidden>Retry</button>
+        <div class="store-sort"><label for="sort-field">Sort by</label><select id="sort-field"><option value="votes">votes</option><option value="name">name</option></select>
+            <label for="sort-order">going</label><select id="sort-order"></select></div></div>
     <section id="store-themes" class="store-grid" role="tabpanel" aria-labelledby="tab-themes"></section>
     <p id="skills-notice" class="store-safety-note" hidden>We are not responsible for potential malware in store applications. Each application is reviewed for malware before being added to the official store.</p>
     <section id="store-skills" class="store-grid" role="tabpanel" aria-labelledby="tab-skills" hidden></section>

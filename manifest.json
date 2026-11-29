@@ -13,7 +13,8 @@
             "url": "http://github.com/ZaneThePython/Rewind14"
         },
         "Peppermint", {
-            "url": "https://github.com/ZaneThePython/Peppermint"
+            "url": "https://github.com/ZaneThePython/Peppermint",
+            "burnInWarning": true
         },
         "JiboAreo", {
             "url": "https://github.com/cs-453453/jiboaero2"

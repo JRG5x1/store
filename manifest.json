@@ -47,6 +47,9 @@
         "HalEye", {
             "url": "https://github.com/Matt87c/jibo-hal-eye-theme"
         },
+        "LunarOdyssey", {
+            "url": "https://github.com/Matt87c/jibo-lunar-odyssey-theme"
+        },
         "None", {
             "url": "."
         }

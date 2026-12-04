@@ -90,6 +90,9 @@
         },
         "Word Match", {
             "url": "https://github.com/Social-Play-Systems-LLC/word-match"
+        },
+        "Word Scramble", {
+            "url": "https://github.com/Social-Play-Systems-LLC/word-scramble"
         }
     ]
 }

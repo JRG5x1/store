@@ -87,6 +87,9 @@
         },
         "Time Trials", {
             "url": "https://github.com/Social-Play-Systems-LLC/time-trials"
+        },
+        "Word Match", {
+            "url": "https://github.com/Social-Play-Systems-LLC/word-match"
         }
     ]
 }

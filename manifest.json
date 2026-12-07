@@ -93,6 +93,9 @@
         },
         "Word Scramble", {
             "url": "https://github.com/Social-Play-Systems-LLC/word-scramble"
+        },
+        "Magic 8 Ball", {
+            "url": "https://github.com/cs-453453/jibo-magic-eight-ball"
         }
     ]
 }

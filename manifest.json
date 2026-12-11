@@ -96,6 +96,9 @@
         },
         "Magic 8 Ball", {
             "url": "https://github.com/cs-453453/jibo-magic-eight-ball"
+        },
+        "Noggin", {
+            "url": "https://github.com/CasperH2O/Noggin"
         }
     ]
 }

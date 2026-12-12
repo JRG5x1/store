@@ -1,2 +1,4 @@
 cancel.svg: Google Material Icons, Apache 2.0. https://github.com/google/material-design-icons
-Proxima font assets are reused from the BEacon WebUI.
+BERounded.ttf: M PLUS Rounded 1c Black, SIL Open Font License 1.1 (see BERounded-OFL.txt).
+NotoSans.woff2: Noto Sans, SIL Open Font License 1.1 (see NotoSans-OFL.txt).
+logo.svg and 5x1-sticker.png: 5x1 brand marks, from www.5x1.com.

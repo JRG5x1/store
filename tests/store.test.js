@@ -85,7 +85,7 @@ const server=http.createServer((req,res)=>{
   for(const mode of ['light','dark'])for(const width of [320,390,768,1440]){
    await page.emulateMedia({colorScheme:mode});await page.setViewportSize({width,height:960});await page.waitForTimeout(250);
    assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),mode+' '+width+' must fit');
-   assert.strictEqual(await page.locator('.store-none-icon').evaluate(n=>getComputedStyle(n).filter.includes('invert(1)')),mode==='dark');
+   assert.strictEqual(await page.locator('.store-none-icon').evaluate(n=>getComputedStyle(n).filter.includes('invert(1)')),true,'the sticker look is always dark');
    if(process.env.STORE_SCREENSHOTS&&[390,1440].includes(width))await page.screenshot({path:path.join(process.env.STORE_SCREENSHOTS,'store-'+mode+'-'+width+'.png'),fullPage:true});
   }
   await page.setViewportSize({width:320,height:700});await page.getByRole('button',{name:'Details for Demo',exact:true}).click();

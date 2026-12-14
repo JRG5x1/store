@@ -58,6 +58,9 @@
         }
     ],
     "skills": [
+        "Tic-Tac-Toe", {
+            "url": "https://github.com/cs-453453/phoenix-tic-tac-toe-beam"
+        },
         "Bad Apple", {
             "url": "https://github.com/ZaneThePython/BadApple"
         },

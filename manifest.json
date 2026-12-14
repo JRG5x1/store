@@ -1,5 +1,8 @@
 {
     "themes": [
+        "Phoenix Orbit", {
+            "url": "https://github.com/cs-453453/phoenix-orbit-beam"
+        },
         "Phoenix Ember", {
             "url": "https://github.com/cs-453453/phoenix-ember-beam"
         },

@@ -108,6 +108,9 @@
         },
         "Noggin", {
             "url": "https://github.com/CasperH2O/Noggin"
+        },
+        "TeleJibo", {
+            "url": "https://github.com/CasperH2O/TeleJibo"
         }
     ]
 }

@@ -111,6 +111,9 @@
         },
         "Interceptor", {
             "url": "https://github.com/Social-Play-Systems-LLC/interceptor"
+        },
+        "Castle Attack", {
+            "url": "https://github.com/Social-Play-Systems-LLC/castle-attack"
         }
     ]
 }

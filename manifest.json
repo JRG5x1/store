@@ -111,6 +111,9 @@
         },
         "Interceptor", {
             "url": "https://github.com/Social-Play-Systems-LLC/interceptor"
+        },
+        "Look It Up", {
+            "url": "https://github.com/CasperH2O/Look-It-Up"
         }
     ]
 }

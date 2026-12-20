@@ -117,6 +117,9 @@
         },
         "Castle Attack", {
             "url": "https://github.com/Social-Play-Systems-LLC/castle-attack"
+        },
+        "TeleJibo", {
+            "url": "https://github.com/CasperH2O/TeleJibo"
         }
     ],
     "blocked": []

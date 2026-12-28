@@ -117,6 +117,9 @@
         },
         "Castle Attack", {
             "url": "https://github.com/Social-Play-Systems-LLC/castle-attack"
+        },
+        "Meteroids", {
+            "url": "https://github.com/christopherhamilton/jibo-meteroids"
         }
     ],
     "blocked": []
